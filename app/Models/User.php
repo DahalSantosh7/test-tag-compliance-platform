@@ -13,6 +13,13 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    // role names stored in the users.role column.
+    // Constants are used so the same text is not typed in many places,
+    // where a typing mistake would be hard to spot.
+    public const ROLE_ADMINISTRATOR = 'administrator';
+    public const ROLE_TECHNICIAN = 'technician';
+    public const ROLE_CLIENT = 'client';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -22,6 +29,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',       
+        'is_active', 
     ];
 
     /**
@@ -44,6 +53,33 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            //stored as 0/1 in MySQL; cast so the code receives true/false.
+            'is_active' => 'boolean',
         ];
+    }
+
+
+    /**
+     * Check whether the user is an Administrator.
+     */
+    public function isAdministrator(): bool
+    {
+        return $this->role === self::ROLE_ADMINISTRATOR;
+    }
+
+    /**
+     * Check whether the user is a Technician.
+     */
+    public function isTechnician(): bool
+    {
+        return $this->role === self::ROLE_TECHNICIAN;
+    }
+
+    /**
+     * Check whether the user is a Client.
+     */
+    public function isClient(): bool
+    {
+        return $this->role === self::ROLE_CLIENT;
     }
 }

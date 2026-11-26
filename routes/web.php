@@ -1,7 +1,50 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// No public home page, so visitors go straight to login
+Route::redirect('/', '/login');
+
+// Pages for visitors who are not logged in
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+
+    // Maximum 5 attempts per minute, to slow down password guessing (UC-01, E2)
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
+});
+
+// Pages for logged-in users only
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    // Send each user to the start page for their role (UC-01, step 6)
+    Route::get('/dashboard', function () {
+        $user = auth()->user();
+
+        if ($user->isAdministrator()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->isTechnician()) {
+            return redirect()->route('technician.jobs');
+        }
+
+        return redirect()->route('client.compliance');
+    })->name('dashboard');
+
+    // Administrator pages
+    Route::middleware('role:administrator')->group(function () {
+        Route::view('/admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+    });
+
+    // Technician pages
+    Route::middleware('role:technician')->group(function () {
+        Route::view('/technician/jobs', 'technician.jobs')->name('technician.jobs');
+    });
+
+    // Client pages
+    Route::middleware('role:client')->group(function () {
+        Route::view('/client/compliance', 'client.compliance')->name('client.compliance');
+    });
 });
