@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class User extends Authenticatable
 {
@@ -31,6 +32,7 @@ class User extends Authenticatable
         'password',
         'role',       
         'is_active', 
+        'client_id',
     ];
 
     /**
@@ -76,10 +78,10 @@ class User extends Authenticatable
     }
 
     /**
-     * Check whether the user is a Client.
+     * The organization a Client user belongs to.
      */
-    public function isClient(): bool
+    public function client(): BelongsTo
     {
-        return $this->role === self::ROLE_CLIENT;
+        return $this->belongsTo(Client::class);
     }
 }
