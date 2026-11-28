@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ClientController;
 
 // No public home page, so visitors go straight to login
 Route::redirect('/', '/login');
@@ -36,6 +37,14 @@ Route::middleware('auth')->group(function () {
     // Administrator pages
     Route::middleware('role:administrator')->group(function () {
         Route::view('/admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+
+        // Client management (FR-06)
+        Route::get('/admin/clients', [ClientController::class, 'index'])->name('admin.clients.index');
+        Route::get('/admin/clients/create', [ClientController::class, 'create'])->name('admin.clients.create');
+        Route::post('/admin/clients', [ClientController::class, 'store'])->name('admin.clients.store');
+        Route::get('/admin/clients/{client}', [ClientController::class, 'show'])->name('admin.clients.show');
+        Route::get('/admin/clients/{client}/edit', [ClientController::class, 'edit'])->name('admin.clients.edit');
+        Route::put('/admin/clients/{client}', [ClientController::class, 'update'])->name('admin.clients.update');
     });
 
     // Technician pages

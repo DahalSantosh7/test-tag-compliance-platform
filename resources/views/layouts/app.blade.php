@@ -12,7 +12,12 @@
     @auth
         <nav class="navbar navbar-dark bg-dark">
             <div class="container">
-                <span class="navbar-brand">Test &amp; Tag Compliance</span>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="navbar-brand">Test &amp; Tag Compliance</span>
+                    @if (auth()->user()->isAdministrator())
+                        <a href="{{ route('admin.clients.index') }}" class="text-light text-decoration-none">Clients</a>
+                    @endif
+                </div>
                 <div class="d-flex align-items-center gap-3">
                     <span class="text-light small">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
@@ -25,6 +30,11 @@
     @endauth
 
     <main class="container py-4">
+        {{-- One-time message after saving, e.g. "Client created." --}}
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
         @yield('content')
     </main>
 
