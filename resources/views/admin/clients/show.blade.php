@@ -37,7 +37,10 @@
                         <td>{{ $site->name }}</td>
                         <td>{{ $site->address }}</td>
                         <td>{{ $site->is_active ? 'Active' : 'Inactive' }}</td>
-                        <td><a href="{{ route('admin.sites.edit', $site) }}">Edit</a></td>
+                        <td>
+                            <a href="{{ route('admin.sites.edit', $site) }}">Edit</a> |
+                            <a href="{{ route('admin.appliances.index', $site) }}">Appliances</a>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

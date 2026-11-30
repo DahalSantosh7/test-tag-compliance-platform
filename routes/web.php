@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\SiteController;
+use App\Http\Controllers\Admin\ApplianceController;
 
 // No public home page, so visitors go straight to login
 Route::redirect('/', '/login');
@@ -52,6 +53,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/clients/{client}/sites', [SiteController::class, 'store'])->name('admin.sites.store');
         Route::get('/admin/sites/{site}/edit', [SiteController::class, 'edit'])->name('admin.sites.edit');
         Route::put('/admin/sites/{site}', [SiteController::class, 'update'])->name('admin.sites.update');
+
+        // Appliance register (FR-10)
+        Route::get('/admin/sites/{site}/appliances', [ApplianceController::class, 'index'])->name('admin.appliances.index');
+        Route::get('/admin/sites/{site}/appliances/create', [ApplianceController::class, 'create'])->name('admin.appliances.create');
+        Route::post('/admin/sites/{site}/appliances', [ApplianceController::class, 'store'])->name('admin.appliances.store');
     });
 
     // Technician pages

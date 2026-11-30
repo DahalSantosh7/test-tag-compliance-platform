@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Site extends Model
 {
@@ -21,11 +22,19 @@ class Site extends Model
         ];
     }
 
-    /**
-     * The client this site belongs to.
-     */
+    
+    //The client this site belongs to.
+     
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
+    }
+
+    
+    // Appliances registered at this site.
+     
+    public function appliances(): HasMany
+    {
+        return $this->hasMany(Appliance::class);
     }
 }
