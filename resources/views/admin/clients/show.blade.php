@@ -14,7 +14,10 @@
         <p class="mb-0"><strong>Status:</strong> {{ $client->is_active ? 'Active' : 'Inactive' }}</p>
     </div>
 
-    <h2 class="h5">Sites</h2>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 mb-0">Sites</h2>
+        <a href="{{ route('admin.sites.create', $client) }}" class="btn btn-sm btn-primary">Add site</a>
+    </div>
 
     @if ($client->sites->isEmpty())
         <p>No sites yet.</p>
@@ -25,6 +28,7 @@
                     <th>Name</th>
                     <th>Address</th>
                     <th>Status</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -33,6 +37,7 @@
                         <td>{{ $site->name }}</td>
                         <td>{{ $site->address }}</td>
                         <td>{{ $site->is_active ? 'Active' : 'Inactive' }}</td>
+                        <td><a href="{{ route('admin.sites.edit', $site) }}">Edit</a></td>
                     </tr>
                 @endforeach
             </tbody>

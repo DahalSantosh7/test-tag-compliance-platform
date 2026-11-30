@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\SiteController;
 
 // No public home page, so visitors go straight to login
 Route::redirect('/', '/login');
@@ -45,6 +46,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/clients/{client}', [ClientController::class, 'show'])->name('admin.clients.show');
         Route::get('/admin/clients/{client}/edit', [ClientController::class, 'edit'])->name('admin.clients.edit');
         Route::put('/admin/clients/{client}', [ClientController::class, 'update'])->name('admin.clients.update');
+
+        // Site management (FR-07, FR-09)
+        Route::get('/admin/clients/{client}/sites/create', [SiteController::class, 'create'])->name('admin.sites.create');
+        Route::post('/admin/clients/{client}/sites', [SiteController::class, 'store'])->name('admin.sites.store');
+        Route::get('/admin/sites/{site}/edit', [SiteController::class, 'edit'])->name('admin.sites.edit');
+        Route::put('/admin/sites/{site}', [SiteController::class, 'update'])->name('admin.sites.update');
     });
 
     // Technician pages
