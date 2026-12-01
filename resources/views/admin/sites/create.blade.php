@@ -1,24 +1,15 @@
-{{-- Site fields shared by the create and edit forms --}}
-<div class="mb-3">
-    <label for="name" class="form-label">Site name</label>
-    <input type="text" id="name" name="name" value="{{ old('name', $site->name) }}"
-           class="form-control @error('name') is-invalid @enderror" required>
-    @error('name')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
+@extends('layouts.app')
 
-<div class="mb-3">
-    <label for="address" class="form-label">Address</label>
-    <input type="text" id="address" name="address" value="{{ old('address', $site->address) }}"
-           class="form-control @error('address') is-invalid @enderror" required>
-    @error('address')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
+@section('title', 'Add Site')
 
-<div class="form-check mb-3">
-    <input type="checkbox" id="is_active" name="is_active" value="1" class="form-check-input"
-           @checked(old('is_active', $site->is_active ?? true))>
-    <label for="is_active" class="form-check-label">Active</label>
-</div>
+@section('content')
+    <h1 class="h3 mb-3">Add Site to {{ $client->name }}</h1>
+
+    <form method="POST" action="{{ route('admin.sites.store', $client) }}" class="bg-white p-4 border rounded">
+        @csrf
+        @include('admin.sites.form')
+
+        <button type="submit" class="btn btn-primary">Save site</button>
+        <a href="{{ route('admin.clients.show', $client) }}" class="btn btn-link">Cancel</a>
+    </form>
+@endsection

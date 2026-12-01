@@ -16,6 +16,7 @@
                     <span class="navbar-brand">Test &amp; Tag Compliance</span>
                     @if (auth()->user()->isAdministrator())
                         <a href="{{ route('admin.clients.index') }}" class="text-light text-decoration-none">Clients</a>
+                        <a href="{{ route('admin.jobs.index') }}" class="text-light text-decoration-none">Jobs</a>
                     @endif
                 </div>
                 <div class="d-flex align-items-center gap-3">

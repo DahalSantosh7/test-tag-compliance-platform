@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\ApplianceController;
 use App\Http\Controllers\Admin\TestRecordController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Client\ComplianceController;
+use App\Http\Controllers\Admin\ServiceJobController;
+use App\Http\Controllers\Technician\JobController;
 
 
 // No public home page, so visitors go straight to login
@@ -67,11 +69,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/appliances/{appliance}/tests', [TestRecordController::class, 'index'])->name('admin.tests.index');
         Route::get('/admin/appliances/{appliance}/tests/create', [TestRecordController::class, 'create'])->name('admin.tests.create');
         Route::post('/admin/appliances/{appliance}/tests', [TestRecordController::class, 'store'])->name('admin.tests.store');
+
+        // Job booking (US-07)
+        Route::get('/admin/jobs', [ServiceJobController::class, 'index'])->name('admin.jobs.index');
+        Route::get('/admin/jobs/create', [ServiceJobController::class, 'create'])->name('admin.jobs.create');
+        Route::post('/admin/jobs', [ServiceJobController::class, 'store'])->name('admin.jobs.store');
     });
 
     // Technician pages
     Route::middleware('role:technician')->group(function () {
-        Route::view('/technician/jobs', 'technician.jobs')->name('technician.jobs');
+        Route::get('/technician/jobs', [JobController::class, 'index'])->name('technician.jobs');
     });
 
     // Client pages
