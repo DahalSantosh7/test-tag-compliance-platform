@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\SiteController;
 use App\Http\Controllers\Admin\ApplianceController;
 use App\Http\Controllers\Admin\TestRecordController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Client\ComplianceController;
+
 
 // No public home page, so visitors go straight to login
 Route::redirect('/', '/login');
@@ -39,7 +42,7 @@ Route::middleware('auth')->group(function () {
 
     // Administrator pages
     Route::middleware('role:administrator')->group(function () {
-        Route::view('/admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+            Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
         // Client management (FR-06)
         Route::get('/admin/clients', [ClientController::class, 'index'])->name('admin.clients.index');
@@ -73,6 +76,6 @@ Route::middleware('auth')->group(function () {
 
     // Client pages
     Route::middleware('role:client')->group(function () {
-        Route::view('/client/compliance', 'client.compliance')->name('client.compliance');
+        Route::get('/client/compliance', [ComplianceController::class, 'index'])->name('client.compliance');
     });
 });
