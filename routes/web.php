@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\SiteController;
 use App\Http\Controllers\Admin\ApplianceController;
+use App\Http\Controllers\Admin\TestRecordController;
 
 // No public home page, so visitors go straight to login
 Route::redirect('/', '/login');
@@ -58,6 +59,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/sites/{site}/appliances', [ApplianceController::class, 'index'])->name('admin.appliances.index');
         Route::get('/admin/sites/{site}/appliances/create', [ApplianceController::class, 'create'])->name('admin.appliances.create');
         Route::post('/admin/sites/{site}/appliances', [ApplianceController::class, 'store'])->name('admin.appliances.store');
+
+        // Test recording and history (FR-22 to FR-29)
+        Route::get('/admin/appliances/{appliance}/tests', [TestRecordController::class, 'index'])->name('admin.tests.index');
+        Route::get('/admin/appliances/{appliance}/tests/create', [TestRecordController::class, 'create'])->name('admin.tests.create');
+        Route::post('/admin/appliances/{appliance}/tests', [TestRecordController::class, 'store'])->name('admin.tests.store');
     });
 
     // Technician pages

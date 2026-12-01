@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Appliance extends Model
 {
@@ -38,5 +39,12 @@ class Appliance extends Model
     public function environment(): BelongsTo
     {
         return $this->belongsTo(Environment::class);
+    }
+
+    
+    //All tests recorded for this appliance.
+    public function testRecords(): HasMany
+    {
+        return $this->hasMany(TestRecord::class);
     }
 }

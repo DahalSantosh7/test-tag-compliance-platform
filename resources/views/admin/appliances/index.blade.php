@@ -11,7 +11,7 @@
     @if ($appliances->isEmpty())
         <p>No appliances yet.</p>
     @else
-        <table class="table table-bordered bg-white">
+                <table class="table table-bordered bg-white">
             <thead>
                 <tr>
                     <th>Tag</th>
@@ -21,6 +21,7 @@
                     <th>Class</th>
                     <th>Environment</th>
                     <th>Status</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -33,6 +34,7 @@
                         <td>{{ $appliance->insulation_class }}</td>
                         <td>{{ $appliance->environment->name }}</td>
                         <td>{{ str_replace('_', ' ', $appliance->service_status) }}</td>
+                        <td><a href="{{ route('admin.tests.index', $appliance) }}">Tests</a></td>
                     </tr>
                 @endforeach
             </tbody>
