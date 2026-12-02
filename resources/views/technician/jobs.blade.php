@@ -10,13 +10,19 @@
     @else
         @foreach ($jobs as $job)
             {{-- Card layout so the list is easy to read on a phone --}}
-            <div class="card mb-2">
+            <div class="card job-card mb-3">
                 <div class="card-body">
-                    <div class="fw-bold">{{ $job->scheduled_for->format('D d/m/Y') }}</div>
-                    <div>{{ $job->site->client->name }} – {{ $job->site->name }}</div>
-                    <div class="text-muted">{{ $job->site->address }}</div>
+                    <div class="fw-bold mb-1">
+                        <i class="bi bi-calendar-event me-1" aria-hidden="true"></i>{{ $job->scheduled_for->format('D d/m/Y') }}
+                    </div>
+                    <div>
+                        <i class="bi bi-building me-1" aria-hidden="true"></i>{{ $job->site->client->name }} – {{ $job->site->name }}
+                    </div>
+                    <div class="text-muted">
+                        <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ $job->site->address }}
+                    </div>
                     @if ($job->notes)
-                        <div class="small mt-1">{{ $job->notes }}</div>
+                        <div class="small mt-2">{{ $job->notes }}</div>
                     @endif
                 </div>
             </div>

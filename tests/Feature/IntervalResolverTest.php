@@ -138,4 +138,101 @@ class IntervalResolverTest extends TestCase
 
         $this->assertEquals('2026-03-15', $testDate->toDateString());
     }
+
+        public function test_rule_for_another_test_category_is_not_used(): void
+    {
+        $rcdCategory = TestCategory::create(['name' => 'RCD push-button test']);
+        IntervalRule::create(['test_category_id' => $rcdCategory->id, 'environment_id' => $this->environment->id, 'interval_months' => 3]);
+
+        $this->assertEquals(12, $this->findFor($this->site)->interval_months);
+    }
+
+    public function test_rule_for_another_environment_is_not_used(): void
+    {
+        $office = Environment::create(['name' => 'Office or school']);
+        IntervalRule::create(['test_category_id' => $this->category->id, 'environment_id' => $office->id, 'interval_months' => 60]);
+
+        $this->assertEquals(12, $this->findFor($this->site)->interval_months);
+    }
+
+    public function test_client_override_for_another_environment_does_not_apply(): void
+    {
+        $office = Environment::create(['name' => 'Office or school']);
+        IntervalRule::create([
+            'test_category_id' => $this->category->id,
+            'environment_id'   => $office->id,
+            'client_id'        => $this->client->id,
+            'interval_months'  => 24,
+        ]);
+
+        $this->assertEquals(12, $this->findFor($this->site)->interval_months);
+    }
+
+    public function test_site_override_is_used_when_there_is_no_client_override(): void
+    {
+        $this->addRule(3, siteId: $this->site->id);
+
+        $this->assertEquals(3, $this->findFor($this->site)->interval_months);
+    }
+
+    public function test_standard_rule_is_used_when_no_client_or_site_is_given(): void
+    {
+        $this->addRule(6, clientId: $this->client->id);
+
+        $rule = $this->resolver->findRule($this->category->id, $this->environment->id, null, null);
+
+        $this->assertEquals(12, $rule->interval_months);
+    }
+
+    public function test_client_override_is_used_when_no_site_is_given(): void
+    {
+        $this->addRule(6, clientId: $this->client->id);
+
+        $rule = $this->resolver->findRule($this->category->id, $this->environment->id, $this->client->id, null);
+
+        $this->assertEquals(6, $rule->interval_months);
+    }
+
+    public function test_each_test_category_uses_its_own_client_override(): void
+    {
+        $rcdCategory = TestCategory::create(['name' => 'RCD push-button test']);
+        IntervalRule::create(['test_category_id' => $rcdCategory->id, 'environment_id' => $this->environment->id, 'interval_months' => 3]);
+        IntervalRule::create([
+            'test_category_id' => $rcdCategory->id,
+            'environment_id'   => $this->environment->id,
+            'client_id'        => $this->client->id,
+            'interval_months'  => 1,
+        ]);
+        $this->addRule(6, clientId: $this->client->id);
+
+        $rcdRule = $this->resolver->findRule($rcdCategory->id, $this->environment->id, $this->client->id, $this->site->id);
+
+        $this->assertEquals(6, $this->findFor($this->site)->interval_months);
+        $this->assertEquals(1, $rcdRule->interval_months);
+    }
+
+    public function test_due_date_from_leap_day_moves_to_end_of_february(): void
+    {
+        $due = $this->resolver->nextDueDate(Carbon::parse('2028-02-29'), $this->findFor($this->site));
+
+        $this->assertEquals('2029-02-28', $due->toDateString());
+    }
+
+    public function test_three_month_interval_from_end_of_november(): void
+    {
+        $this->addRule(3, siteId: $this->site->id);
+
+        $due = $this->resolver->nextDueDate(Carbon::parse('2026-11-30'), $this->findFor($this->site));
+
+        $this->assertEquals('2027-02-28', $due->toDateString());
+    }
+
+    public function test_sixty_month_interval(): void
+    {
+        $this->addRule(60, siteId: $this->site->id);
+
+        $due = $this->resolver->nextDueDate(Carbon::parse('2026-03-15'), $this->findFor($this->site));
+
+        $this->assertEquals('2031-03-15', $due->toDateString());
+    }
 }

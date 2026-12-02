@@ -5,23 +5,41 @@
 @section('content')
     <h1 class="h3 mb-4">Administrator Dashboard</h1>
 
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card text-bg-danger"><div class="card-body">
-                <div class="h2 mb-0">{{ $overdue->count() }}</div>Overdue
-            </div></div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-bg-warning"><div class="card-body">
-                <div class="h2 mb-0">{{ $dueSoon->count() }}</div>Due in 30 days
-            </div></div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-bg-secondary"><div class="card-body">
-                <div class="h2 mb-0">{{ $failed->count() }}</div>Failed / out of service
-            </div></div>
-        </div>
-    </div>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card stat-card stat-overdue">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-number">{{ $overdue->count() }}</div>
+                            <div>Overdue</div>
+                        </div>
+                        <i class="bi bi-exclamation-triangle text-danger" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card stat-soon">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-number">{{ $dueSoon->count() }}</div>
+                            <div>Due in 30 days</div>
+                        </div>
+                        <i class="bi bi-clock-history text-warning" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card stat-failed">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-number">{{ $failed->count() }}</div>
+                            <div>Failed / out of service</div>
+                        </div>
+                        <i class="bi bi-x-octagon text-secondary" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+      </div>
 
     @foreach (['Overdue' => $overdue, 'Due in the next 30 days' => $dueSoon] as $heading => $records)
         <h2 class="h5">{{ $heading }}</h2>

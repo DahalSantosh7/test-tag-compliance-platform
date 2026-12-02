@@ -1,0 +1,182 @@
+/* Wellington Test & Tag brand colours (from wellingtontestandtag.co.nz) */
+:root {
+    --brand-navy: #101c2a;
+    --brand-gold: #e5c97b;
+    --brand-gold-dark: #c9a94f;
+    --page-bg: #f4f5f7;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--brand-navy);
+}
+
+/* Top bar: gold like the website header, with navy text */
+.app-navbar {
+    background-color: var(--brand-gold);
+    border-bottom: 4px solid var(--brand-navy);
+}
+
+.app-navbar .container {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.app-navbar a,
+.app-navbar .navbar-brand {
+    color: var(--brand-navy);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-navbar a:hover {
+    text-decoration: underline;
+}
+
+.btn-logout {
+    border: 1px solid var(--brand-navy);
+    color: var(--brand-navy);
+}
+
+.btn-logout:hover {
+    background-color: var(--brand-navy);
+    color: #ffffff;
+}
+
+h1, h2 {
+    color: var(--brand-navy);
+    font-weight: 700;
+}
+
+/* Main buttons: navy, turning gold on hover */
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--brand-navy);
+    --bs-btn-border-color: var(--brand-navy);
+    --bs-btn-hover-color: var(--brand-navy);
+    --bs-btn-hover-bg: var(--brand-gold);
+    --bs-btn-hover-border-color: var(--brand-gold);
+    --bs-btn-active-color: var(--brand-navy);
+    --bs-btn-active-bg: var(--brand-gold-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand-navy);
+    --bs-btn-border-color: var(--brand-navy);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--brand-navy);
+    --bs-btn-hover-border-color: var(--brand-navy);
+}
+
+main a {
+    color: var(--brand-navy);
+}
+
+/* Table headings in navy */
+.table thead th {
+    background-color: var(--brand-navy);
+    color: #ffffff;
+}
+
+/* Forms and cards */
+form.bg-white,
+.card {
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.login-card {
+    border-top: 6px solid var(--brand-gold);
+}
+
+/* Small screens: wide tables scroll inside their own box instead of the whole page (NFR-12) */
+@media (max-width: 768px) {
+    .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Light dotted background on normal pages */
+body {
+    background-image: radial-gradient(rgba(16, 28, 42, 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+/* Page titles with a gold accent bar */
+main h1 {
+    border-left: 6px solid var(--brand-gold);
+    padding-left: 0.75rem;
+}
+
+/* Table rows highlight on hover */
+.table tbody tr:hover td {
+    background-color: #fbf6e6;
+}
+
+/* Dashboard summary boxes */
+.stat-card {
+    border-left: 6px solid;
+}
+
+.stat-card .stat-number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-card .bi {
+    font-size: 2.25rem;
+}
+
+.stat-overdue { border-left-color: #dc3545; }
+.stat-soon    { border-left-color: #e0a800; }
+.stat-failed  { border-left-color: #6c757d; }
+
+/* Technician job cards */
+.job-card {
+    border-left: 6px solid var(--brand-gold);
+}
+
+/* Login page: navy background with faint gold stripes */
+.guest-page {
+    background-color: var(--brand-navy);
+    background-image: repeating-linear-gradient(135deg, rgba(229, 201, 123, 0.07) 0 2px, transparent 2px 28px);
+    /* Optional, only if Vignesh agrees to use a photo from their website:
+       background-image: linear-gradient(rgba(16, 28, 42, 0.85), rgba(16, 28, 42, 0.85)), url('/images/login-bg.jpg');
+       background-size: cover; */
+}
+
+.guest-page main {
+    display: flex;
+    align-items: center;
+}
+
+.brand-panel {
+    color: #ffffff;
+}
+
+.brand-panel h1 {
+    color: var(--brand-gold);
+    border-left: none;
+    padding-left: 0;
+}
+
+.brand-panel .bi {
+    color: var(--brand-gold);
+}
+
+.login-card h1 {
+    border-left: none;
+    padding-left: 0;
+}
+
+/* Footer */
+.app-footer {
+    background-color: var(--brand-navy);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.875rem;
+}
